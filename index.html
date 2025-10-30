@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QUIZ: Biaya Produksi & BEP (Fixed)</title>
+    <title>QUIZ: Biaya Produksi & BEP (Kewirausahaan Kekinian)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -286,7 +286,7 @@
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
         const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
         // Ganti URL Web App ini dengan URL yang valid setelah Anda deploy Google Apps Script Anda.
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMeXEehCWiCLRxUzQ8y-5Z3qSoqcNhqvAyFTJMubaETLXlbOndlHWDnDyIzy5oJRP9/exec';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxU4Ladq5oqcfIPgfuY6YqU9RU8v3kq3taAOrYwlU91-p5n8r8sCBarzVOWK1XIzb_2/exec';
         const TTS_API_KEY = "";
         const POINTS_PER_QUESTION = 2.5; // DIUBAH: 10 * 40 = 400. Sekarang 2.5 * 40 = 100.
         const CONSULT_HINT_SCORE = 5;
@@ -345,109 +345,121 @@
             }
         }
         
-        // --- DATA SOAL BARU: BIAYA PRODUKSI DAN BEP (40 SOAL) ---
+        // --- DATA SOAL BARU: BIAYA PRODUKSI DAN BEP (40 SOAL - Kewirausahaan Kekinian) ---
         const missionData = {
             "Biaya Produksi dan BEP": [
-                // Q1 - Q5 (MUDAH - MC/TF - Definisi Dasar)
-                { id: 'q1_mc', type: 'multiple_choice', question: "Jenis biaya yang jumlahnya TIDAK berubah meskipun volume produksi naik atau turun disebut Biaya apa?", difficulty: 'MUDAH', options: ["Biaya Tetap (Fixed Cost)", "Biaya Variabel (Variable Cost)", "Biaya Operasional", "Biaya Pemasaran"], answer: "Biaya Tetap (Fixed Cost)", points: SCORE_MAP.multiple_choice },
-                { id: 'q2_tf', type: 'true_false', question: "Pernyataan: Titik Impas (Break-Even Point/BEP) adalah kondisi di mana perusahaan mengalami keuntungan maksimal.", difficulty: 'MUDAH', answer: false, points: SCORE_MAP.true_false },
-                { id: 'q3_mc', type: 'multiple_choice', question: "Biaya bahan baku langsung (raw materials) termasuk dalam kategori biaya?", difficulty: 'MUDAH', options: ["Biaya Tetap", "Biaya Semi-Variabel", "Biaya Variabel", "Biaya Overhead"], answer: "Biaya Variabel", points: SCORE_MAP.multiple_choice },
-                { id: 'q4_tf', type: 'true_false', question: "Pernyataan: Gaji bulanan manajer produksi termasuk Biaya Variabel karena harus dibayar setiap bulan.", difficulty: 'MUDAH', answer: false, points: SCORE_MAP.true_false },
-                { id: 'q5_mc', type: 'multiple_choice', question: "Tujuan utama seorang wirausaha menghitung BEP adalah untuk mengetahui batas minimum...?", difficulty: 'MUDAH', options: ["Kerugian maksimum", "Penjualan agar tidak rugi", "Modal awal yang dibutuhkan", "Biaya pemasaran"], answer: "Penjualan agar tidak rugi", points: SCORE_MAP.multiple_choice },
+                // Q1 - Q10 (MUDAH/SEDANG - Istilah & Manfaat Modern)
+                { id: 'q1_mc', type: 'multiple_choice', question: "Untuk UMKM *rebranding* kopi sachet, Biaya Variabel (VC) yang PALING DOMINAN adalah:", difficulty: 'MUDAH', options: ["Gaji bulanan desain grafis logo", "Biaya pembelian bubuk kopi curah dan sachet kemasan", "Sewa gudang penyimpanan tahunan", "Penyusutan mesin *sealer*"], answer: "Biaya pembelian bubuk kopi curah dan sachet kemasan", points: SCORE_MAP.multiple_choice },
+                { id: 'q2_tf', type: 'true_false', question: "Pernyataan: Bagi *Content Creator* yang bekerja dari rumah, biaya sewa bulanan server hosting website adalah Biaya Tetap (FC).", difficulty: 'MUDAH', answer: true, points: SCORE_MAP.true_false },
+                { id: 'q3_mc', type: 'multiple_choice', question: "CV Jaya Otomotif, produsen suku cadang rumahan, mencapai BEP. Ini artinya total uang yang dikeluarkan untuk memproduksi dan menjual barang:", difficulty: 'MUDAH', options: ["Sama dengan laba yang diterima", "Sama dengan total modal pemilik", "Sama dengan total pendapatan dari penjualan", "Lebih besar dari biaya tetap"], answer: "Sama dengan total pendapatan dari penjualan", points: SCORE_MAP.multiple_choice },
+                { id: 'q4_matching', type: 'matching', question: "Cocokkan biaya dengan skalanya.", difficulty: 'SEDANG', matches: [
+                    { prompt: "Gaji Direktur (PT Industri)", target: "Biaya Tetap (FC)" }, 
+                    { prompt: "Komisi Afiliasi per penjualan produk", target: "Biaya Variabel (VC)" }, 
+                    { prompt: "Listrik bulanan warung makan rumahan", target: "Biaya Semi-Variabel" }
+                ], points: SCORE_MAP.matching },
+                { id: 'q5_correct', type: 'multiple_correct', question: "Pilih dua (2) manfaat utama perhitungan BEP bagi startup *e-commerce* *repaking* produk kecantikan?", difficulty: 'SEDANG', options: ["Menentukan batas minimal volume penjualan agar tidak rugi.", "Menghitung nilai investasi jangka panjang.", "Dasar menentukan titik perubahan harga jual agar tetap aman.", "Mengukur tingkat loyalitas pelanggan."], correctAnswers: ["Menentukan batas minimal volume penjualan agar tidak rugi.", "Dasar menentukan titik perubahan harga jual agar tetap aman."], points: SCORE_MAP.multiple_correct },
+                { id: 'q6_tf', type: 'true_false', question: "Pernyataan: Margin Kontribusi per unit dihitung dari Harga Jual dikurangi Biaya Variabel per unit. Ini adalah dana yang tersedia untuk menutup Biaya Tetap.", difficulty: 'SEDANG', answer: true, points: SCORE_MAP.true_false },
+                { id: 'q7_mc', type: 'multiple_choice', question: "Fungsi Margin of Safety (MoS) pada PT Produsen Oli Motor adalah untuk menunjukkan batas aman penurunan penjualan (dalam Rupiah) yang masih dapat ditoleransi sebelum:", difficulty: 'SEDANG', options: ["Perusahaan harus tutup", "Perusahaan mengalami rugi operasional", "Perusahaan mendapat laba maksimal", "Perusahaan harus mengganti semua mesin"], answer: "Perusahaan mengalami rugi operasional", points: SCORE_MAP.multiple_choice },
+                { id: 'q8_correct', type: 'multiple_correct', question: "Pilih dua (2) tindakan EFEKTIF untuk menurunkan Break-Even Point (BEP) sebuah pabrik *spare part* motor?", difficulty: 'SEDANG', options: ["Meningkatkan Biaya Administrasi", "Negosiasi sewa gedung pabrik agar lebih murah", "Mengoptimalkan bahan baku agar pemakaian per unit berkurang", "Menurunkan harga jual suku cadang."], correctAnswers: ["Negosiasi sewa gedung pabrik agar lebih murah", "Mengoptimalkan bahan baku agar pemakaian per unit berkurang"], points: SCORE_MAP.multiple_correct },
+                { id: 'q9_matching', type: 'matching', question: "Cocokkan komponen biaya di usaha Afiliasi Online.", difficulty: 'SEDANG', matches: [
+                    { prompt: "Biaya Iklan Berbayar per Klik (PPC)", target: "Biaya Variabel (VC)" }, 
+                    { prompt: "Langganan Bulanan Software Editing Video", target: "Biaya Tetap (FC)" }, 
+                    { prompt: "Tagihan Internet Bulanan (Kuota Besar)", target: "Biaya Tetap (FC)" }
+                ], points: SCORE_MAP.matching },
+                { id: 'q10_tf', type: 'true_false', question: "Pernyataan: Setiap kenaikan 1% pada Margin Kontribusi Rasio (MCR) akan selalu meningkatkan BEP Rupiah.", difficulty: 'SEDANG', answer: false, points: SCORE_MAP.true_false }, // Kenaikan MCR menurunkan BEP Rupiah
+
+                // Q11 - Q40 (STUDI KASUS NARASI PANJANG)
+
+                // Q11-Q15 MC - Kasus Modern dan Industri
+                { id: 'q11_mc', type: 'multiple_choice', question: "Narasi: CV Kemasan Makmur, yang melakukan *repacking* bumbu masakan, memiliki FC bulanan Rp 10 juta. Biaya VC per kemasan Rp 2.000. Harga Jual Rp 5.000. Berapa unit bumbu minimal yang harus dijual untuk mencapai BEP?", difficulty: 'SEDANG', options: ["2.000 unit", "3.334 unit", "5.000 unit", "10.000 unit"], answer: "3.334 unit", points: SCORE_MAP.multiple_choice }, // 10.000.000 / (5.000-2.000) = 3.333,33
+                { id: 'q12_mc', type: 'multiple_choice', question: "Narasi: Sebuah PT Industri Suku Cadang Motor membeli mesin baru senilai Rp 500 juta. Pembelian ini akan memengaruhi BEP melalui kenaikan:", difficulty: 'SEDANG', options: ["Total Biaya Variabel (VC)", "Biaya Bahan Baku", "Biaya Penyusutan Tahunan (FC)", "Margin Kontribusi Rasio (MCR)"], answer: "Biaya Penyusutan Tahunan (FC)", points: SCORE_MAP.multiple_choice },
+                { id: 'q13_mc', type: 'multiple_choice', question: "Usaha Rumahan jasa jahit jok motor menaikkan harga jual jasa dari Rp 150.000 menjadi Rp 180.000. Biaya variabel per jok (bahan, benang) tetap Rp 80.000. Apa dampak perubahan ini terhadap Margin Kontribusi Unit (MCU)?", difficulty: 'SEDANG', options: ["MCU turun Rp 30.000", "MCU naik Rp 30.000", "MCU tetap Rp 70.000", "MCU naik Rp 100.000"], answer: "MCU naik Rp 30.000", points: SCORE_MAP.multiple_choice }, // MCU lama 150-80 = 70. MCU baru 180-80 = 100. Kenaikan 30.
+                { id: 'q14_correct', type: 'multiple_correct', question: "Pilih dua (2) biaya yang dikeluarkan CV Jasa Servis AC Mobil yang harus dikelompokkan sebagai Biaya Tetap (FC)?", difficulty: 'SEDANG', options: ["Biaya freon per pengisian", "Gaji pegawai administrasi tetap bulanan", "Biaya amortisasi lisensi software diagnostik tahunan", "Biaya *seal* atau *o-ring* per perbaikan."], correctAnswers: ["Gaji pegawai administrasi tetap bulanan", "Biaya amortisasi lisensi software diagnostik tahunan"], points: SCORE_MAP.multiple_correct },
+                { id: 'q15_mc', type: 'multiple_choice', question: "Pengusaha Muda 'Kopi Senja' (UMKM *rebranding*) menjual 1.000 sachet/bulan (di atas BEP). Jika ia tiba-tiba mendapat diskon 5% dari supplier bubuk kopi (VC turun), apa dampak terkuat pada laba dan BEP unit?", difficulty: 'SEDANG', options: ["Laba naik, BEP unit naik", "Laba turun, BEP unit turun", "Laba naik, BEP unit turun", "Laba tetap, BEP unit naik"], answer: "Laba naik, BEP unit turun", points: SCORE_MAP.multiple_choice },
                 
-                // Q6 - Q10 (GRID TF - Konsep & Komponen)
-                { id: 'q6_grid', type: 'grid_tf', question: "Narasi: BEP dihitung dengan membandingkan Biaya Tetap (FC) dengan Margin Kontribusi (selisih Harga Jual dan Biaya Variabel per unit).\n\nTandai Benar atau Salah untuk setiap pernyataan:", difficulty: 'SEDANG', gridItems: [
-                    { text: "Margin Kontribusi adalah sisa dari harga jual setelah menutup Biaya Tetap.", answer: false }, 
-                    { text: "Semakin rendah Biaya Tetap, semakin cepat BEP tercapai.", answer: true }, 
-                    { text: "Harga jual produk tidak memengaruhi perhitungan BEP.", answer: false }, 
-                    { text: "BEP terjadi ketika Total Penjualan sama dengan Total Biaya.", answer: true }
+                // Q16-Q20 Grid TF - Analisis Narasi Digital & TBSM
+                { id: 'q16_grid', type: 'grid_tf', question: "Narasi: *Content Creator* 'Otomotif Fun' menghasilkan pendapatan dari komisi afiliasi. FC (langganan software, internet) Rp 1.500.000. VC per video promosi (biaya endorse kecil, pulsa) Rp 100.000. Harga Jual/Komisi per video Rp 500.000.\n\nTandai Benar atau Salah untuk analisis BEP-nya:", difficulty: 'SEDANG', gridItems: [
+                    { text: "Margin Kontribusi per video adalah Rp 400.000.", answer: true }, 
+                    { text: "BEP Content Creator ini tercapai setelah memproduksi 4 video.", answer: false }, // 1.500.000 / 400.000 = 3.75 -> 4 video
+                    { text: "BEP Unit yang harus dicapai adalah 3.75 video.", answer: true }, 
+                    { text: "Jika Biaya Langganan Software naik, MCR akan ikut naik.", answer: false } // MCR tetap (P & VC tetap), hanya FC yang naik
                 ], points: SCORE_MAP.grid_tf },
-                { id: 'q7_mc', type: 'multiple_choice', question: "Jika BEP unit menunjukkan 500 unit, apa artinya bagi perusahaan?", difficulty: 'SEDANG', options: ["Perusahaan harus menjual 500 unit untuk mendapat laba.", "Perusahaan harus menjual minimal 500 unit agar tidak rugi.", "Modal awal sebesar 500 unit uang.", "Perusahaan hanya boleh menjual 500 unit maksimal."], answer: "Perusahaan harus menjual minimal 500 unit agar tidak rugi.", points: SCORE_MAP.multiple_choice },
-                { id: 'q8_correct', type: 'multiple_correct', question: "Pilih dua (2) contoh yang PALING TEPAT untuk Biaya Tetap (Fixed Cost) dalam usaha kantin sekolah?", difficulty: 'SEDANG', options: ["Biaya sewa tempat selama satu tahun", "Biaya pembelian beras harian", "Gaji pegawai tetap bulanan", "Biaya listrik berdasarkan pemakaian"], correctAnswers: ["Biaya sewa tempat selama satu tahun", "Gaji pegawai tetap bulanan"], points: SCORE_MAP.multiple_correct }, 
-                { id: 'q9_matching', type: 'matching', question: "Cocokkan komponen BEP dengan deskripsinya.", difficulty: 'SEDANG', matches: [
-                    { prompt: "Fixed Cost (FC)", target: "Biaya yang stabil meskipun volume produksi berubah" }, 
-                    { prompt: "Variable Cost (VC)", target: "Biaya yang berubah sesuai volume produksi" }, 
-                    { prompt: "Break-Even Point (BEP)", target: "Titik di mana total pendapatan sama dengan total biaya" }
+                { id: 'q17_grid', type: 'grid_tf', question: "Narasi: Bengkel Motor 'Sehat Selalu' (UMKM TBSM) memiliki Margin Kontribusi Rasio (MCR) 35%. Mereka menurunkan biaya sewa bulanan 10% (FC turun) dan menaikkan harga jasa servis 5% (MCR naik sedikit).\n\nTandai Benar atau Salah untuk dampak rencana ini:", difficulty: 'SULIT', gridItems: [
+                    { text: "Penurunan FC menyebabkan BEP Rupiah pasti turun.", answer: true }, 
+                    { text: "Kenaikan harga jasa (P) menyebabkan Margin Kontribusi per unit naik.", answer: true }, 
+                    { text: "Kombinasi kedua tindakan ini akan menaikkan Margin of Safety (MoS).", answer: true },
+                    { text: "MCR akan turun karena kenaikan Harga Jual (P).", answer: false } // Kenaikan P (jika VC tetap) akan menaikkan MCR
+                ], points: SCORE_MAP.grid_tf },
+                { id: 'q18_mc', type: 'multiple_choice', question: "Sebuah pabrik oli motor mencapai BEP Rupiah Rp 200 juta. Penjualan aktual mereka adalah Rp 250 juta. Berapa Margin of Safety (MoS) pabrik tersebut dalam Rupiah?", difficulty: 'SULIT', options: ["Rp 50 juta", "Rp 100 juta", "Rp 150 juta", "Rp 250 juta"], answer: "Rp 50 juta", points: SCORE_MAP.multiple_choice }, // 250 jt - 200 jt = 50 jt
+                { id: 'q19_matching', type: 'matching', question: "Pasangkan Biaya dan Perilakunya.", difficulty: 'SULIT', matches: [
+                    { prompt: "Gaji 5 satpam PT Pabrik Ban", target: "Tetap (Fixed)" }, 
+                    { prompt: "Pajak Penjualan (10%)", target: "Variabel" }, 
+                    { prompt: "Biaya Perawatan Mesin (Rutin Bulanan)", target: "Tetap (Fixed)" }
                 ], points: SCORE_MAP.matching },
-                { id: 'q10_tf', type: 'true_false', question: "Pernyataan: Semakin besar Margin Kontribusi per unit, semakin sedikit unit yang harus dijual untuk mencapai BEP.", difficulty: 'SEDANG', answer: true, points: SCORE_MAP.true_false },
+                { id: 'q20_mc', type: 'multiple_choice', question: "CV Karoseri menjual mobil boks modifikasi. FC Rp 50 jt/bulan. MCU Rp 10 jt/unit. Berapa unit mobil yang harus dijual untuk menutup BEP dan menghasilkan laba bersih Rp 30 juta?", difficulty: 'SULIT', options: ["5 unit", "8 unit", "10 unit", "12 unit"], answer: "8 unit", points: SCORE_MAP.multiple_choice }, // (50jt + 30jt) / 10jt = 80jt / 10jt = 8 unit
+                
+                // Q21-Q39 (STUDI KASUS NARASI PANJANG - Lanjutan)
+                
+                // Q21-Q25 Matching & Multiple Correct
+                { id: 'q21_correct', type: 'multiple_correct', question: "Pilih dua (2) dampak positif jangka panjang yang SANGAT mungkin terjadi jika BEP Unit usaha *rebranding* parfum Anda terus menurun dari tahun ke tahun?", difficulty: 'SULIT', options: ["Risiko bisnis meningkat", "Harga pokok penjualan (HPP) per unit semakin mahal", "Perusahaan memiliki fleksibilitas harga yang lebih besar", "Margin laba per unit cenderung meningkat"], correctAnswers: ["Perusahaan memiliki fleksibilitas harga yang lebih besar", "Margin laba per unit cenderung meningkat"], points: SCORE_MAP.multiple_correct },
+                { id: 'q22_matching', type: 'matching', question: "Cocokkan skenario usaha dengan dampak BEP Rupiah.", difficulty: 'SULIT', matches: [
+                    { prompt: "Pabrik suku cadang menemukan bahan baku lebih murah", target: "BEP Rupiah Turun (MCR Naik)" }, 
+                    { prompt: "UMKM Makanan menaikkan harga jual 10%", target: "BEP Rupiah Turun (MCR Naik)" }, 
+                    { prompt: "CV Logistik menambah armada truk baru (FC naik)", target: "BEP Rupiah Naik" }
+                ], points: SCORE_MAP.matching },
+                { id: 'q23_mc', type: 'multiple_choice', question: "Narasi: Usaha *car wash* 'Cepat Bersih' memiliki FC Rp 6 juta. Harga Jasa Rp 30.000, VC Rp 10.000. Untuk menanggapi kompetitor, mereka menurunkan Harga Jasa menjadi Rp 25.000. Berapa kenaikan BEP Unit (dalam unit) akibat strategi perang harga ini?", difficulty: 'SULIT', options: ["100 unit", "150 unit", "200 unit", "300 unit"], answer: "100 unit", points: SCORE_MAP.multiple_choice }, // Awal: 6jt / 20k = 300 unit. Baru: 6jt / (25k-10k) = 6jt / 15k = 400 unit. Kenaikan = 100 unit.
+                { id: 'q24_correct', type: 'multiple_correct', question: "Pilih dua (2) cara paling strategis bagi CV Karoseri untuk meningkatkan Margin Kontribusi Rasio (MCR) mereka?", difficulty: 'SULIT', options: ["Mengurangi Biaya Tetap bulanan", "Menambah kuantitas produksi", "Menaikkan harga jual produk modifikasi", "Menekan Biaya Variabel per unit"], correctAnswers: ["Menaikkan harga jual produk modifikasi", "Menekan Biaya Variabel per unit"], points: SCORE_MAP.multiple_correct },
+                { id: 'q25_tf', type: 'true_false', question: "Pernyataan: Jika usaha Afiliasi Online Anda mencapai MoS 10%, berarti penjualan Anda masih aman meskipun pendapatan turun 15%.", difficulty: 'SULIT', answer: false, points: SCORE_MAP.true_false }, // Hanya aman jika turun <10%
 
-                // Q11 - Q20 (SEDANG - Perhitungan Sederhana & Aplikasi)
-                { id: 'q11_mc', type: 'multiple_choice', question: "Jika Biaya Tetap total (FC) Rp 10.000.000 dan Margin Kontribusi per unit Rp 20.000, berapa BEP dalam unit?", difficulty: 'SEDANG', options: ["200 unit", "500 unit", "1.000 unit", "5.000 unit"], answer: "500 unit", points: SCORE_MAP.multiple_choice },
-                { id: 'q12_mc', type: 'multiple_choice', question: "Rumus untuk menghitung Break-Even Point dalam Rupiah adalah:", difficulty: 'SEDANG', options: ["FC / Harga Jual", "VC / Harga Jual", "FC / Margin Kontribusi Rasio", "VC / Margin Kontribusi Rasio"], answer: "FC / Margin Kontribusi Rasio", points: SCORE_MAP.multiple_choice },
-                { id: 'q13_correct', type: 'multiple_correct', question: "Pilih dua (2) elemen yang harus diketahui sebelum menghitung BEP unit?", difficulty: 'SEDANG', options: ["Total modal pemilik", "Harga jual per unit", "Biaya tetap total", "Total utang perusahaan"], correctAnswers: ["Harga jual per unit", "Biaya tetap total"], points: SCORE_MAP.multiple_correct }, 
-                { id: 'q14_mc', type: 'multiple_choice', question: "Total Biaya (Total Cost) adalah penjumlahan dari...", difficulty: 'SEDANG', options: ["Biaya Pemasaran + Biaya Distribusi", "Harga Jual + Laba Kotor", "Biaya Tetap + Biaya Variabel", "Biaya Tenaga Kerja + Biaya Overhead"], answer: "Biaya Tetap + Biaya Variabel", points: SCORE_MAP.multiple_choice },
-                { id: 'q15_matching', type: 'matching', question: "Cocokkan biaya dengan contohnya.", difficulty: 'SEDANG', matches: [
-                    { prompt: "Gaji staf administrasi", target: "Biaya Tetap" }, 
-                    { prompt: "Komisi penjualan", target: "Biaya Variabel" }, 
-                    { prompt: "Penyusutan mesin", target: "Biaya Tetap" }
+                // Q26-Q30 Grid TF - Lanjutan Analisis Strategis
+                { id: 'q26_grid', type: 'grid_tf', question: "Narasi: Bengkel Motor 'TBSM Juara' (UMKM) berencana menambah karyawan Mekanik Tetap (FC naik) dan membeli suku cadang secara grosir (VC per unit turun). Pemilik berharap investasi ini segera menurunkan BEP.\n\nTandai Benar atau Salah untuk analisis dampaknya:", difficulty: 'SULIT', gridItems: [
+                    { text: "Peningkatan FC selalu menjadi faktor penarik BEP ke atas.", answer: true }, 
+                    { text: "Penurunan VC per unit (MCU naik) selalu menjadi faktor penarik BEP ke bawah.", answer: true }, 
+                    { text: "Keputusan ini disebut perubahan struktur biaya, yang hasilnya bergantung pada perbandingan besaran kenaikan FC vs kenaikan MCU.", answer: true },
+                    { text: "Jika bengkel ini menjual 500 unit, Total Biaya Tetap per unit pasti turun.", answer: false } // Biaya tetap per unit hanya relevan di atas BEP
+                ], points: SCORE_MAP.grid_tf },
+                { id: 'q27_mc', type: 'multiple_choice', question: "PT Logistik Otomotif menetapkan BEP Rupiah. Setelah mencapai BEP, setiap Rupiah penjualan tambahan akan langsung berkontribusi pada:", difficulty: 'SULIT', options: ["Pengurangan Biaya Tetap (FC)", "Peningkatan Modal Kerja", "Peningkatan Laba Bersih", "Penambahan Biaya Variabel (VC)"], answer: "Peningkatan Laba Bersih", points: SCORE_MAP.multiple_choice },
+                { id: 'q28_matching', type: 'matching', question: "Pasangkan jenis biaya operasional pabrik perakitan mobil.", difficulty: 'SULIT', matches: [
+                    { prompt: "Biaya Pembayaran Asuransi Gedung Pabrik", target: "Biaya Tetap (FC)" }, 
+                    { prompt: "Upah Lembur Tenaga Perakitan", target: "Biaya Variabel (VC)" }, 
+                    { prompt: "Biaya Pemasaran Digital (iklan per tayang)", target: "Biaya Variabel (VC)" }
                 ], points: SCORE_MAP.matching },
-                { id: 'q16_tf', type: 'true_false', question: "Pernyataan: Margin Kontribusi Rasio menunjukkan persentase Margin Kontribusi terhadap Harga Jual.", difficulty: 'SEDANG', answer: true, points: SCORE_MAP.true_false },
-                { id: 'q17_mc', type: 'multiple_choice', question: "Langkah pertama yang benar dalam menyusun Biaya Produksi adalah mengidentifikasi dan memisahkan?", difficulty: 'SEDANG', options: ["Modal dan Utang", "Laba dan Rugi", "Biaya Tetap dan Biaya Variabel", "Penjualan dan Pembelian"], answer: "Biaya Tetap dan Biaya Variabel", points: SCORE_MAP.multiple_choice },
-                { id: 'q18_correct', type: 'multiple_correct', question: "Pilih dua (2) kondisi yang PALING memengaruhi naiknya titik BEP (Break-Even Point)?", difficulty: 'SEDANG', options: ["Kenaikan Harga Jual", "Kenaikan Biaya Tetap", "Penurunan Biaya Variabel", "Kenaikan Biaya Variabel"], correctAnswers: ["Kenaikan Biaya Tetap", "Kenaikan Biaya Variabel"], points: SCORE_MAP.multiple_correct },
-                { id: 'q19_matching', type: 'matching', question: "Pasangkan formula dasar dengan hasilnya.", difficulty: 'SEDANG', matches: [
-                    { prompt: "Harga Jual - Biaya Variabel", target: "Margin Kontribusi Unit" }, 
-                    { prompt: "Total Penjualan - Total Biaya", target: "Laba (Keuntungan)" }, 
-                    { prompt: "Total Biaya Tetap / Margin Kontribusi Unit", target: "BEP Unit" }
-                ], points: SCORE_MAP.matching },
-                { id: 'q20_tf', type: 'true_false', question: "Pernyataan: Biaya Tenaga Kerja Langsung (Direct Labor) selalu dianggap sebagai Biaya Tetap.", difficulty: 'SEDANG', answer: false, points: SCORE_MAP.true_false },
+                { id: 'q29_correct', type: 'multiple_correct', question: "Pilih dua (2) asumsi mendasar yang HARUS dipenuhi agar analisis BEP sederhana (FC / MCU) valid?", difficulty: 'SULIT', options: ["Volume penjualan tidak melebihi BEP Unit.", "Harga jual produk dianggap konstan.", "Biaya semi-variabel dianggap nol.", "Biaya Tetap dan Biaya Variabel per unit dianggap konstan."], correctAnswers: ["Harga jual produk dianggap konstan.", "Biaya Tetap dan Biaya Variabel per unit dianggap konstan."], points: SCORE_MAP.multiple_correct },
+                { id: 'q30_tf', type: 'true_false', question: "Pernyataan: Margin Kontribusi yang tinggi (misal 80%) selalu berarti bisnis tersebut lebih baik dari bisnis dengan MCR rendah (misal 30%), tanpa melihat total Biaya Tetap.", difficulty: 'SULIT', answer: false, points: SCORE_MAP.true_false }, // Tergantung total FC
 
-                // Q21 - Q30 (SULIT - Analisis Kasus/Grid)
-                { id: 'q21_grid', type: 'grid_tf', question: "Narasi: Sebuah usaha bakso rumahan memiliki sewa tempat Rp 3 jt/tahun (FC). Biaya variabel (bumbu, daging, gas) per porsi Rp 12.000. Harga jual Rp 20.000/porsi.\n\nTandai Benar atau Salah untuk analisis ini:", difficulty: 'SULIT', gridItems: [
-                    { text: "Margin Kontribusi per porsi adalah Rp 8.000.", answer: true }, 
-                    { text: "Jika menjual 375 porsi, usaha tersebut sudah balik modal tahunan.", answer: true }, // 3.000.000 / 8.000 = 375
-                    { text: "Jika biaya variabel naik menjadi Rp 15.000, BEP akan tetap sama.", answer: false }, 
-                    { text: "Sewa tempat dianggap Fixed Cost bulanan dalam perhitungan BEP tahunan ini.", answer: false }
+                // Q31-Q35 MC - HOTS Kekinian
+                { id: 'q31_mc', type: 'multiple_choice', question: "Narasi: Pengusaha muda 'Eco-Part' menjual suku cadang motor ramah lingkungan (VC mahal). BEP Unitnya 1.000 unit. Jika ia menjual 1.500 unit, berapa persentase Margin of Safety (MoS) dalam unit?", difficulty: 'SULIT', options: ["50%", "33.33%", "66.67%", "25%"], answer: "33.33%", points: SCORE_MAP.multiple_choice }, // MoS = (1500-1000)/1500 = 500/1500 = 1/3 = 33.33%
+                { id: 'q32_grid', type: 'grid_tf', question: "Narasi: CV Jasa Perawatan Mobil memutuskan menaikkan gaji tetap semua karyawan 10% (FC naik) dan bernegosiasi agar harga bahan kimia per mobil (VC) turun 5%.\n\nTandai Benar atau Salah mengenai dampak BEP Unit:", difficulty: 'HOTS', gridItems: [
+                    { text: "Kenaikan FC adalah satu-satunya faktor penentu kenaikan BEP.", answer: false }, 
+                    { text: "Penurunan VC akan meningkatkan Margin Kontribusi Unit.", answer: true }, 
+                    { text: "Jika total kenaikan FC lebih besar daripada total Margin Kontribusi tambahan, BEP Unit akan naik.", answer: true },
+                    { text: "BEP akan turun, karena pengurangan VC adalah langkah paling efisien.", answer: false } // Tidak pasti, harus dihitung.
                 ], points: SCORE_MAP.grid_tf },
-                { id: 'q22_mc', type: 'multiple_choice', question: "Jika sebuah perusahaan berada di bawah titik BEP, tindakan yang paling rasional untuk segera dilakukan adalah?", difficulty: 'SULIT', options: ["Meningkatkan Biaya Tetap", "Mencari utang baru", "Meningkatkan volume penjualan", "Menambah jumlah karyawan administrasi"], answer: "Meningkatkan volume penjualan", points: SCORE_MAP.multiple_choice },
-                { id: 'q23_mc', type: 'multiple_choice', question: "Apa yang terjadi pada Margin Kontribusi Rasio (MCR) jika Harga Jual dan Biaya Variabel sama-sama naik sebesar 10%?", difficulty: 'SULIT', options: ["MCR akan naik", "MCR akan turun", "MCR akan tetap sama", "Tidak bisa ditentukan"], answer: "MCR akan tetap sama", points: SCORE_MAP.multiple_choice },
-                { id: 'q24_grid', type: 'grid_tf', question: "Narasi: Margin of Safety (MoS) adalah batas aman penjualan di atas BEP, menunjukkan seberapa jauh penurunan penjualan yang masih bisa ditoleransi sebelum rugi.\n\nTandai Benar atau Salah terkait Margin of Safety:", difficulty: 'SULIT', gridItems: [
-                    { text: "Margin of Safety dihitung setelah titik BEP ditemukan.", answer: true }, 
-                    { text: "Jika Margin of Safety 0%, artinya perusahaan sudah rugi.", answer: false }, 
-                    { text: "Semakin tinggi MoS, semakin kecil risiko kerugian perusahaan.", answer: true }, 
-                    { text: "MoS hanya berlaku untuk industri manufaktur.", answer: false }
-                ], points: SCORE_MAP.grid_tf },
-                { id: 'q25_correct', type: 'multiple_correct', question: "Pilih dua (2) cara EFEKTIF untuk menurunkan Break-Even Point (BEP)?", difficulty: 'SULIT', options: ["Menambah Biaya Pemasaran", "Menurunkan Biaya Tetap", "Meningkatkan Harga Jual", "Meningkatkan Biaya Variabel"], correctAnswers: ["Menurunkan Biaya Tetap", "Meningkatkan Harga Jual"], points: SCORE_MAP.multiple_correct }, 
-                { id: 'q26_matching', type: 'matching', question: "Cocokkan tujuan perhitungan BEP dengan aplikasinya.", difficulty: 'SULIT', matches: [
-                    { prompt: "BEP Unit", target: "Menentukan target produksi minimum" }, 
-                    { prompt: "BEP Rupiah", target: "Menentukan target pendapatan minimum" }, 
-                    { prompt: "Margin Kontribusi Rasio", target: "Mengukur sensitivitas laba terhadap perubahan penjualan" }
+                { id: 'q33_mc', type: 'multiple_choice', question: "CV *Rebranding* Aksesoris Motor memiliki MCR 60%. Biaya Tetap (FC) Rp 12.000.000. Berapa penjualan yang harus dicapai CV tersebut agar laba bersih mencapai Rp 4.000.000?", difficulty: 'SULIT', options: ["Rp 20.000.000", "Rp 26.666.667", "Rp 30.000.000", "Rp 33.333.333"], answer: "Rp 26.666.667", points: SCORE_MAP.multiple_choice }, // Target Rupiah = (FC + Laba) / MCR = (12jt + 4jt) / 0.6 = 16jt / 0.6 = 26.666.666,67
+                { id: 'q34_matching', type: 'matching', question: "Pasangkan model bisnis modern dengan contoh FC utamanya.", difficulty: 'SULIT', matches: [
+                    { prompt: "Usaha Rumahan Jasa Servis Panggilan Motor", target: "Penyusutan Peralatan Set Kunci" }, 
+                    { prompt: "CV *E-commerce* Jual Suku Cadang", target: "Biaya Langganan Platform *Marketplace*" }, 
+                    { prompt: "*Content Creator* Afiliasi", target: "Biaya Sewa Domain/Website" }
                 ], points: SCORE_MAP.matching },
-                { id: 'q27_mc', type: 'multiple_choice', question: "Sebuah perusahaan menjual barang Rp 50.000/unit. Biaya variabel Rp 30.000/unit. Biaya tetap Rp 40.000.000. Jika perusahaan menargetkan laba Rp 20.000.000, berapa unit yang harus dijual?", difficulty: 'SULIT', options: ["1.000 unit", "2.000 unit", "3.000 unit", "4.000 unit"], answer: "3.000 unit", points: SCORE_MAP.multiple_choice }, // (40jt + 20jt) / (50k - 30k) = 60jt / 20k = 3000
-                { id: 'q28_tf', type: 'true_false', question: "Pernyataan: Analisis BEP mengasumsikan bahwa harga jual dan efisiensi produksi akan selalu tetap stabil meskipun volume penjualan sangat tinggi.", difficulty: 'SULIT', answer: true, points: SCORE_MAP.true_false },
-                { id: 'q29_correct', type: 'multiple_correct', question: "Pilih dua (2) variabel utama yang digunakan dalam perhitungan BEP (baik unit maupun Rupiah)?", difficulty: 'SULIT', options: ["Harga beli bahan baku", "Total Biaya Tetap", "Harga Jual", "Laba sebelum pajak"], correctAnswers: ["Total Biaya Tetap", "Harga Jual"], points: SCORE_MAP.multiple_correct },
-                { id: 'q30_mc', type: 'multiple_choice', question: "Bagaimana cara Margin Kontribusi Unit (MCU) dihitung?", difficulty: 'SULIT', options: ["Harga Jual - Biaya Tetap", "Harga Jual - Biaya Variabel", "Biaya Tetap / Biaya Variabel", "Total Biaya / Jumlah Unit"], answer: "Harga Jual - Biaya Variabel", points: SCORE_MAP.multiple_choice },
-
-                // Q31 - Q39 (SULIT - Lanjutan & HOTS Non-Esai)
-                { id: 'q31_mc', type: 'multiple_choice', question: "Sebuah usaha memiliki BEP unit 500 dan sedang menjual 800 unit. Berapa Margin of Safety (MoS) dalam unit?", difficulty: 'SULIT', options: ["100 unit", "200 unit", "300 unit", "400 unit"], answer: "300 unit", points: SCORE_MAP.multiple_choice },
-                { id: 'q32_matching', type: 'matching', question: "Cocokkan dampak perubahan dengan titik BEP.", difficulty: 'SULIT', matches: [
-                    { prompt: "Kenaikan Biaya Sewa Pabrik", target: "BEP Naik" }, 
-                    { prompt: "Penurunan Harga Jual", target: "BEP Naik" }, 
-                    { prompt: "Penemuan Bahan Baku Lebih Murah", target: "BEP Turun" }
-                ], points: SCORE_MAP.matching },
-                { id: 'q33_mc', type: 'multiple_choice', question: "Jika Margin Kontribusi Rasio adalah 40%, dan Biaya Tetap Rp 20.000.000, berapa BEP dalam Rupiah?", difficulty: 'SULIT', options: ["Rp 5.000.000", "Rp 20.000.000", "Rp 50.000.000", "Rp 80.000.000"], answer: "Rp 50.000.000", points: SCORE_MAP.multiple_choice }, // 20jt / 0.4 = 50jt
-                { id: 'q34_grid', type: 'grid_tf', question: "Narasi: PT ABC mengalami peningkatan Fixed Cost karena membeli mesin baru, namun Variable Cost per unit turun karena efisiensi mesin baru.\n\nTandai Benar atau Salah untuk analisis dampaknya:", difficulty: 'SULIT', gridItems: [
-                    { text: "Keputusan ini pasti akan menurunkan titik BEP.", answer: false }, 
-                    { text: "Jika penurunan VC lebih dominan, BEP bisa turun.", answer: true }, 
-                    { text: "Peningkatan FC selalu berarti BEP akan naik, tanpa memandang VC.", answer: false }, 
-                    { text: "Perubahan VC memengaruhi Margin Kontribusi Rasio.", answer: true }
+                { id: 'q35_mc', type: 'multiple_choice', question: "Narasi: PT Pabrik Velg Motor menetapkan BEP Rupiah Rp 500 juta. Penjualan aktualnya Rp 750 juta. Mereka ingin MoS minimal 40%. Berapa omset (dalam Rupiah) yang harus mereka capai untuk memenuhi target MoS 40% ini?", difficulty: 'SULIT', options: ["Rp 600 juta", "Rp 750 juta", "Rp 833 juta", "Rp 1 miliar"], answer: "Rp 833 juta", points: SCORE_MAP.multiple_choice }, // Target Penjualan = FC / (1 - Target MoS) -> Karena MCR = (Penjualan-BEP)/Penjualan, MoS% = (Penjualan-BEP)/Penjualan, jadi BEP Rupiah adalah 500jt. MoS% = (Penjualan - BEP Rupiah) / Penjualan. Ini salah. Harus dicari MCR dulu. MoS saat ini = (750-500)/750 = 33.33%. MoS 40% = 0.4. Target Penjualan = BEP Rupiah / (1 - 0.4) = 500jt / 0.6 = 833.333.333
+                
+                // Q36-Q39 Grid TF - HOTS Analisis Strategis
+                { id: 'q36_grid', type: 'grid_tf', question: "Narasi: CV Jasa Pengurusan STNK (FC Tinggi, VC Rendah) berencana menaikkan volume penjualan. Saat ini, mereka beroperasi tepat di titik BEP Unit.\n\nTandai Benar atau Salah untuk kondisi ini:", difficulty: 'HOTS', gridItems: [
+                    { text: "Kenaikan penjualan 1 unit akan langsung menghasilkan laba (karena FC sudah tertutup).", answer: true }, 
+                    { text: "Risiko kerugian CV ini relatif lebih tinggi jika penjualan turun sedikit.", answer: true }, 
+                    { text: "Bisnis dengan FC Tinggi (seperti ini) membutuhkan Volume Penjualan yang lebih besar untuk mencapai BEP.", answer: true },
+                    { text: "Margin Kontribusi Rasio (MCR) mereka pasti lebih dari 50%.", answer: false } // Tidak selalu, tergantung rasio P vs VC
                 ], points: SCORE_MAP.grid_tf },
-                { id: 'q35_correct', type: 'multiple_correct', question: "Pilih dua (2) pernyataan yang TEPAT mengenai Biaya Variabel (VC) dalam konteks proyeksi BEP?", difficulty: 'SULIT', options: ["VC per unit dianggap konstan.", "Total VC akan meningkat seiring peningkatan produksi.", "VC harus selalu lebih besar dari FC.", "VC per unit akan berkurang seiring peningkatan produksi."], correctAnswers: ["VC per unit dianggap konstan.", "Total VC akan meningkat seiring peningkatan produksi."], points: SCORE_MAP.multiple_correct },
-                { id: 'q36_mc', type: 'multiple_choice', question: "BEP Unit = FC / (P - VC). 'P' dalam rumus ini melambangkan?", difficulty: 'SULIT', options: ["Profit", "Penjualan Total", "Harga Jual per Unit", "Pajak"], answer: "Harga Jual per Unit", points: SCORE_MAP.multiple_choice },
-                { id: 'q37_grid', type: 'grid_tf', question: "Narasi: Pengusaha X berencana menaikkan harga jual produk 5% dan gaji tetap (FC) staf 5%.\n\nTandai Benar atau Salah untuk dampak perubahan ini terhadap BEP Unit (asumsi VC tetap):", difficulty: 'SULIT', gridItems: [
-                    { text: "Margin Kontribusi per unit pasti meningkat.", answer: true }, 
-                    { text: "Peningkatan FC akan cenderung menaikkan BEP.", answer: true }, 
-                    { text: "Kedua perubahan ini saling meniadakan, sehingga BEP tetap.", answer: false }, 
-                    { text: "BEP unit mungkin akan naik atau turun tergantung perbandingan kenaikan FC dan Margin Kontribusi.", answer: true }
-                ], points: SCORE_MAP.grid_tf },
-                { id: 'q38_matching', type: 'matching', question: "Pasangkan data ini ke fungsinya dalam analisis BEP.", difficulty: 'SULIT', matches: [
-                    { prompt: "Total biaya sewa pabrik", target: "Pembilang rumus BEP" }, 
-                    { prompt: "Selisih harga jual dan VC per unit", target: "Penyebut rumus BEP unit" }, 
-                    { prompt: "Total penjualan aktual", target: "Dasar perhitungan Margin of Safety" }
+                { id: 'q37_correct', type: 'multiple_correct', question: "Pilih dua (2) cara untuk secara struktural mengurangi risiko BEP bagi UMKM *repacking* produk?", difficulty: 'HOTS', options: ["Mengubah gaji tetap pegawai gudang menjadi sistem bagi hasil (FC ke VC).", "Menyewa mesin *sealer* daripada membelinya (*Capital Lease*).", "Mengurangi Biaya Bahan Baku per unit.", "Meningkatkan Biaya Promosi secara masif."], correctAnswers: ["Mengubah gaji tetap pegawai gudang menjadi sistem bagi hasil (FC ke VC).", "Menyewa mesin *sealer* daripada membelinya (*Capital Lease*)."], points: SCORE_MAP.multiple_correct }, // Mengurangi FC (FC ke VC)
+                { id: 'q38_matching', type: 'matching', question: "Pasangkan data ini ke fungsinya dalam analisis BEP.", difficulty: 'HOTS', matches: [
+                    { prompt: "Total Biaya Desain Logo (sekali bayar)", target: "Biaya Tetap (FC) *One-time*" }, 
+                    { prompt: "Total biaya pembelian parfum curah", target: "Biaya Variabel (VC) *Direct*" }, 
+                    { prompt: "Omset yang dibutuhkan untuk Laba Nol", target: "BEP Rupiah" }
                 ], points: SCORE_MAP.matching },
-                { id: 'q39_tf', type: 'true_false', question: "Pernyataan: Dalam analisis BEP yang sederhana, struktur biaya (proporsi FC dan VC) dianggap selalu tetap dalam rentang volume produksi yang relevan.", difficulty: 'SULIT', answer: true, points: SCORE_MAP.true_false },
+                { id: 'q39_tf', type: 'true_false', question: "Pernyataan: Dalam model *Sales Mix* (misal: jasa servis motor dan penjualan suku cadang), BEP gabungan selalu lebih rendah daripada BEP yang dihitung hanya untuk produk dengan MCR tertinggi.", difficulty: 'HOTS', answer: false, points: SCORE_MAP.true_false }, // BEP gabungan biasanya lebih tinggi (rata-rata MCR lebih rendah)
 
                 // Q40 (HOTS - ESSAY)
-                { id: 'q40_essay', type: 'essay', question: "Analisis: Jelaskan mengapa wirausaha perlu melakukan analisis BEP TIDAK HANYA dalam unit, tetapi juga dalam Rupiah, dan sebutkan 2 (dua) manfaat strategis utama dari Margin of Safety (MoS) bagi pengambilan keputusan manajemen.", difficulty: 'HOTS', minWords: 40, points: SCORE_MAP.essay } 
+                { id: 'q40_essay', type: 'essay', question: "Analisis Strategis: Jelaskan keunggulan struktur biaya **FC Tinggi / VC Rendah** dan **FC Rendah / VC Tinggi** bagi pengusaha *rebranding* kopi sachet. Kemudian, bagaimana BEP dapat menjadi alat ukur utama keberhasilan di awal bisnis *online* Afiliasi?", difficulty: 'HOTS', minWords: 60, points: SCORE_MAP.essay } 
             ]
         };
 
@@ -1000,47 +1012,49 @@
         }
 
         const getExpertHint = (q) => {
-            // New hints for Biaya Produksi & BEP
-            if (q.id.startsWith('q1')) return `Ingat, Biaya Tetap (FC) tidak terpengaruh jumlah produksi (misal: sewa, gaji tetap), sedangkan Biaya Variabel (VC) berubah (misal: bahan baku, komisi).`;
-            if (q.id.startsWith('q2')) return `BEP adalah titik nol, bukan maksimal.`;
-            if (q.id.startsWith('q3')) return `Biaya bahan baku akan naik jika produksi naik.`;
-            if (q.id.startsWith('q4')) return `Gaji manajer tetap sama, tidak peduli berapa banyak yang diproduksi.`;
-            if (q.id.startsWith('q5')) return `BEP adalah titik impas. Apa yang terjadi di titik impas?`;
-            if (q.id.startsWith('q6')) return `Margin kontribusi harus menutup biaya apa?`;
-            if (q.id.startsWith('q7')) return `BEP unit adalah minimum yang harus dijual.`;
-            if (q.id.startsWith('q8')) return `Cari biaya yang jumlah totalnya tetap, bukan yang berubah karena penjualan.`;
-            if (q.id.startsWith('q9')) return `Cocokkan istilah dengan definisinya yang paling inti.`;
-            if (q.id.startsWith('q10')) return `Margin Kontribusi adalah 'uang saku' per unit untuk menutup FC.`;
-            if (q.id.startsWith('q11')) return `Rumus BEP Unit: FC / Margin Kontribusi Unit.`;
-            if (q.id.startsWith('q12')) return `BEP Rupiah menggunakan rasio, bukan nilai unit.`;
-            if (q.id.startsWith('q13')) return `Apa dua elemen utama dari total biaya?`;
-            if (q.id.startsWith('q14')) return `Total Cost selalu sama dengan FC + VC.`;
-            if (q.id.startsWith('q15')) return `Gaji administrasi (FC), komisi (VC), penyusutan (FC).`;
-            if (q.id.startsWith('q16')) return `Rasio selalu membandingkan sebagian (Margin Kontribusi) terhadap keseluruhan (Harga Jual).`;
-            if (q.id.startsWith('q17')) return `Pemisahan FC dan VC adalah kunci analisis BEP.`;
-            if (q.id.startsWith('q18')) return `BEP naik jika Biaya naik atau Harga Jual turun.`;
-            if (q.id.startsWith('q19')) return `Pasangkan rumus aljabar dasar.`;
-            if (q.id.startsWith('q20')) return `Tergantung kontrak; biasanya variabel (berdasarkan jam/unit) atau semi-variabel. Dalam konteks umum produksi, seringnya variabel.`;
-            if (q.id.startsWith('q21')) return `Margin Kontribusi: 20.000 - 12.000 = 8.000. BEP: 3.000.000 / 8.000 = 375.`;
-            if (q.id.startsWith('q22')) return `Di bawah BEP berarti rugi. Harus meningkatkan apa yang menghasilkan pendapatan.`;
-            if (q.id.startsWith('q23')) return `MCR = (P - VC) / P. Jika P dan VC naik persentase yang sama, rasio akan tetap.`;
-            if (q.id.startsWith('q24')) return `MoS adalah zona aman antara penjualan saat ini dan BEP.`;
-            if (q.id.startsWith('q25')) return `Cari kombinasi yang membuat pembilang (FC) turun atau penyebut (MCU) naik.`;
-            if (q.id.startsWith('q26')) return `Unit untuk volume, Rupiah untuk nilai uang, Rasio untuk analisis perubahan.`;
-            if (q.id.startsWith('q27')) return `Rumus Target Laba Unit: (FC + Target Laba) / MCU.`;
-            if (q.id.startsWith('q28')) return `Asumsi stability adalah batasan penting dalam analisis BEP dasar.`;
-            if (q.id.startsWith('q29')) return `Kedua variabel ini mendefinisikan Margin Kontribusi.`;
-            if (q.id.startsWith('q30')) return `MCU = Harga Jual dikurangi Biaya yang berubah per unit.`;
-            if (q.id.startsWith('q31')) return `MoS Unit = Penjualan Aktual Unit - BEP Unit.`;
-            if (q.id.startsWith('q32')) return `BEP Naik jika FC naik atau MCU turun.`;
-            if (q.id.startsWith('q33')) return `BEP Rupiah = FC / MCR. (20.000.000 / 0.4).`;
-            if (q.id.startsWith('q34')) return `BEP = FC / MCU. Keduanya berubah, perlu analisis perbandingan.`;
-            if (q.id.startsWith('q35')) return `VC per unit tetap, tetapi Total VC berbanding lurus dengan kuantitas.`;
-            if (q.id.startsWith('q36')) return `P adalah Price (Harga Jual).`;
-            if (q.id.startsWith('q37')) return `Kenaikan Harga Jual menaikkan MCU. Kenaikan FC menaikkan pembilang. Sulit menentukan tanpa angka, tetapi peningkatan FC lebih kuat menaikkan BEP.`;
-            if (q.id.startsWith('q38')) return `FC di atas (pembilang), MCU di bawah (penyebut).`;
-            if (q.id.startsWith('q39')) return `Ya, ini adalah asumsi dasar BEP.`;
-            if (q.id.startsWith('q40')) return `BEP Rupiah penting untuk perencanaan keuangan, MoS untuk manajemen risiko.`;
+            // Updated detailed hints for the new modern/varied context
+            if (q.id === 'q1_mc') return `Biaya Variabel berubah sesuai volume. Jika produksi kopi 0, biaya bubuk dan sachet adalah 0. Gaji dan sewa adalah Biaya Tetap.`;
+            if (q.id === 'q2_tf') return `Biaya server hosting harus dibayar tiap bulan terlepas dari seberapa banyak trafik yang didapatkan. Ini adalah kewajiban periodik yang tidak dipengaruhi volume, jadi termasuk Biaya Tetap (FC).`;
+            if (q.id === 'q3_mc') return `BEP (Break-Even Point) adalah titik di mana Pendapatan Total (Total Revenue) sama persis dengan Biaya Total (Total Cost). Di titik ini, laba = Rp 0.`;
+            if (q.id === 'q4_matching') return `Gaji Direktur dan Langganan Software bulanan adalah FC. Komisi afiliasi berubah setiap kali ada penjualan (VC). Listrik rumahan biasanya semi-variabel (ada biaya abonemen/min. pakai, sisanya tergantung volume).`;
+            if (q.id === 'q5_correct') return `BEP menetapkan 'garis pertahanan' (minimum penjualan agar tidak rugi) dan membantu menguji sensitivitas harga—seberapa jauh harga bisa didiskon tanpa merugi.`;
+            if (q.id === 'q6_tf') return `Ya, Margin Kontribusi (MCU) adalah sisa Harga Jual setelah menutupi Biaya Variabel. Sisa inilah yang bertugas menutup Biaya Tetap.`;
+            if (q.id === 'q7_mc') return `Margin of Safety (MoS) mengukur jarak antara penjualan Anda saat ini dan BEP Rupiah. Jika penjualan turun melebihi MoS, perusahaan akan memasuki zona rugi operasional.`;
+            if (q.id === 'q8_correct') return `Menurunkan BEP berarti mengurangi FC (sewa) atau meningkatkan MCU (mengurangi VC per unit bahan baku). Menurunkan harga justru menaikkan BEP.`;
+            if (q.id === 'q9_matching') return `Iklan PPC (Pay-Per-Click) hanya dibayar saat diklik/terjadi interaksi (VC). Langganan software dan internet yang bersifat paket bulanan adalah FC.`;
+            if (q.id === 'q10_tf') return `Pernyataan ini Salah. Rumus BEP Rupiah = FC / MCR. Jika MCR NAIK, maka penyebut membesar, sehingga nilai BEP Rupiah akan TURUN.`;
+            
+            // Lanjutan Studi Kasus Narasi Panjang
+            if (q.id === 'q11_mc') return `MCU = Harga Jual - VC = Rp 5.000 - Rp 2.000 = Rp 3.000. BEP Unit = FC / MCU = Rp 10.000.000 / Rp 3.000 = 3.333,33 unit. Dibulatkan menjadi 3.334 unit.`;
+            if (q.id === 'q12_mc') return `Aset berumur panjang (seperti mesin) dicatat sebagai beban tahunan melalui Penyusutan (Depresiasi). Nilai Penyusutan ini adalah Biaya Tetap (FC).`;
+            if (q.id === 'q13_mc') return `MCU lama = Rp 150.000 - Rp 80.000 = Rp 70.000. MCU baru = Rp 180.000 - Rp 80.000 = Rp 100.000. Kenaikannya adalah Rp 30.000.`;
+            if (q.id === 'q14_correct') return `Gaji administrasi (pegawai tetap) dan Amortisasi/Penyusutan Aset (lisensi software) tidak dipengaruhi jumlah perbaikan AC, sehingga termasuk FC. Freon dan *seal* hanya digunakan jika ada servis (VC).`;
+            if (q.id === 'q15_mc') return `Diskon bubuk kopi (VC turun) akan meningkatkan Margin Kontribusi Unit (MCU). Kenaikan MCU membuat (1) Laba per sachet naik (Laba Total naik) dan (2) BEP Unit turun (karena pembagi menjadi lebih besar).`;
+            if (q.id === 'q16_grid') return `MCR per video = Rp 500.000 - Rp 100.000 = Rp 400.000. BEP Unit = FC / MCR = 1.500.000 / 400.000 = 3.75 video. Biaya Langganan Software (FC) tidak memengaruhi MCR (yang hanya melibatkan P dan VC).`;
+            if (q.id === 'q17_grid') return `Penurunan FC dan kenaikan MCR (karena P naik relatif terhadap VC) keduanya merupakan faktor penurun BEP Rupiah. Karena BEP turun, Margin of Safety (MoS) pasti naik. Kenaikan P (jika VC tidak naik lebih cepat) akan menaikkan MCR.`;
+            if (q.id === 'q18_mc') return `MoS Rupiah = Penjualan Aktual - BEP Rupiah. MoS = Rp 250.000.000 - Rp 200.000.000 = Rp 50.000.000.`;
+            if (q.id === 'q19_matching') return `Gaji satpam dan Perawatan Mesin Rutin adalah biaya yang tetap harus ada (FC). Pajak penjualan 10% dihitung dari setiap transaksi, sehingga termasuk biaya Variabel.`;
+            if (q.id === 'q20_mc') return `Unit Target Laba = (FC + Target Laba) / MCU. Unit = (Rp 50.000.000 + Rp 30.000.000) / Rp 10.000.000 = Rp 80.000.000 / Rp 10.000.000 = 8 unit.`;
+            if (q.id === 'q21_correct') return `Penurunan BEP berarti bisnis lebih efisien dan memiliki biaya minimal yang lebih rendah. Ini memberikan keuntungan kompetitif (fleksibilitas harga) dan meningkatkan *potential profit margin* per unit (asumsi harga tetap).`;
+            if (q.id === 'q22_matching') return `BEP Rupiah = FC / MCR. Jika VC turun atau P naik, MCR akan naik. Kenaikan MCR akan menurunkan BEP Rupiah. Penambahan aset logistik (truk) menaikkan FC, yang menaikkan BEP Rupiah.`;
+            if (q.id === 'q23_mc') return `BEP Unit Awal: 6.000.000 / (30.000 - 10.000) = 300 unit. BEP Unit Baru: 6.000.000 / (25.000 - 10.000) = 400 unit. Kenaikan BEP = 400 - 300 = 100 unit.`;
+            if (q.id === 'q24_correct') return `MCR adalah rasio Margin Kontribusi terhadap Harga Jual. Untuk meningkatkannya, Anda harus menaikkan Harga Jual (P) atau menekan Biaya Variabel (VC) per unit. Mengurangi FC hanya memengaruhi BEP, bukan MCR.`;
+            if (q.id === 'q25_tf') return `Pernyataan ini Salah. Jika MoS hanya 10%, maka penurunan penjualan sebesar 15% sudah melewati batas aman (10%) dan akan menyebabkan kerugian operasional.`;
+            if (q.id === 'q26_grid') return `Menambah Mekanik Tetap (FC naik) dan membeli grosir (VC turun/MCU naik) adalah perubahan struktur. Karena FC naik, BEP cenderung naik, kecuali kenaikan MCU sangat signifikan. Total Biaya Tetap per unit (FC/Unit) akan menurun seiring peningkatan volume, tetapi bukan VC.`;
+            if (q.id === 'q27_mc') return `Setelah BEP tercapai, semua biaya (FC + VC) sudah tertutup. Maka, setiap Rupiah penjualan (P) tambahan, hanya Biaya Variabel (VC) yang dikeluarkan, sisanya (P-VC = MCU) langsung menjadi Laba Bersih.`;
+            if (q.id === 'q28_matching') return `Asuransi gedung dan Perawatan Mesin Rutin adalah biaya yang harus dibayar rutin (FC). Upah lembur dan Iklan PPC (per tayang) dikeluarkan hanya saat aktivitas meningkat (VC).`;
+            if (q.id === 'q29_correct') return `Asumsi dasar BEP adalah Harga Jual dan Biaya per unit (VC/unit dan FC) harus konstan dalam rentang volume yang relevan.`;
+            if (q.id === 'q30_tf') return `Pernyataan ini Salah. MCR tinggi bagus, tetapi jika FC-nya sangat tinggi, BEP Rupiah-nya bisa jadi sangat besar (BEP = FC/MCR), membuat risiko awal lebih tinggi dibanding bisnis MCR rendah/FC rendah.`;
+            if (q.id === 'q31_mc') return `MoS Unit = Penjualan Aktual - BEP Unit = 1.500 - 1.000 = 500 unit. MoS % = (MoS Unit / Penjualan Aktual) x 100% = (500 / 1.500) x 100% = 33.33%.`;
+            if (q.id === 'q32_grid') return `Kenaikan FC adalah faktor pendorong BEP naik. Penurunan VC meningkatkan MCU (P-VC). Kenaikan BEP terjadi jika kenaikan total FC lebih besar dari kenaikan total Margin Kontribusi. VC per unit adalah satu faktor, bukan penentu tunggal BEP.`;
+            if (q.id === 'q33_mc') return `Target Rupiah = (FC + Target Laba) / MCR. Target Rupiah = (Rp 12.000.000 + Rp 4.000.000) / 0.60 = Rp 16.000.000 / 0.60 = Rp 26.666.666,67.`;
+            if (q.id === 'q34_matching') return `Jasa Panggilan (FC: alat). E-commerce (FC: langganan platform/sistem). Content Creator (FC: domain/hosting).`;
+            if (q.id === 'q35_mc') return `Target Penjualan Rupiah = BEP Rupiah / (1 - Target MoS%). Target Penjualan = Rp 500.000.000 / (1 - 0.40) = Rp 500.000.000 / 0.60 = Rp 833.333.333.`;
+            if (q.id === 'q36_grid') return `Setiap penjualan di atas BEP langsung menjadi laba kotor. Bisnis FC Tinggi membutuhkan volume besar untuk menutupi biaya awal. Jika penjualan turun, kerugian cepat terjadi, menunjukkan risiko tinggi. MCR tidak selalu di atas 50%.`;
+            if (q.id === 'q37_correct') return `Mengubah Biaya Tetap (FC) menjadi Biaya Variabel (VC) adalah strategi yang mengurangi risiko karena mengurangi kewajiban yang harus dibayar saat volume penjualan nol. Contohnya mengubah gaji tetap menjadi komisi atau menyewa (bukan membeli) aset.`;
+            if (q.id === 'q38_matching') return `Biaya Desain (FC, satu kali bayar). Pembelian Parfum (VC, per unit). BEP Rupiah (omset saat laba nol).`;
+            if (q.id === 'q39_tf') return `Pernyataan ini Salah. BEP gabungan (menggunakan rata-rata MCR) akan hampir selalu lebih tinggi daripada BEP produk dengan MCR terbaik, karena adanya 'campuran' produk dengan MCR yang lebih rendah.`;
+            if (q.id === 'q40_essay') return `Struktur FC Tinggi/VC Rendah: Keunggulan adalah laba yang sangat besar setelah BEP tercapai, karena biaya tambahan per unit (VC) sangat kecil. Kelemahan adalah risiko kegagalan tinggi jika BEP tidak tercapai. Struktur FC Rendah/VC Tinggi: Keunggulan adalah risiko rendah karena biaya minimal yang harus dibayar saat penjualan nol rendah. Kelemahan adalah margin laba yang lebih kecil setelah BEP tercapai. BEP adalah alat ukur keberhasilan bisnis afiliasi/online karena menentukan minimum klik/konversi/penjualan yang harus dicapai untuk menutupi biaya operasional digital (hosting, software, iklan). Sebelum BEP tercapai, seluruh aktivitas digital adalah kerugian; setelah BEP tercapai, aktivitas tersebut menghasilkan laba.`;
             
             return `Maaf, keterangan ahli tidak dapat ditemukan untuk soal ini.`;
         }
@@ -2030,5 +2044,3 @@
     </script>
 </body>
 </html>
-
-
